@@ -16,6 +16,20 @@ sources. The module docstrings give local theorem or section references.
 | John van de Wetering | *Sequential Product Spaces are Jordan Algebras* (2019). [Journal DOI](https://doi.org/10.1063/1.5093504), [arXiv:1803.11139](https://arxiv.org/abs/1803.11139) | Order-unit notation and Proposition 5.3 |
 | Hendrik van Imhoff and Mark Roelands | *Order isomorphisms between cones of JB-algebras* (2019). [arXiv:1904.09278](https://arxiv.org/abs/1904.09278) | Related results for JB-algebras, §§2.3 and 4.3 |
 
+## Public proof exports
+
+- ProofWiki contributors are credited by source title and page, with
+  [CC BY-SA 4.0 for the adaptations](formalized/proofwiki/LICENSE).
+- Johan de Jong and Stacks Project contributors are credited by tag, with
+  [GFDL 1.2](formalized/stacks/LICENSE).
+- [arXiv](formalized/arxiv/) and [1000+ Theorems](formalized/thousand-plus/)
+  exports cite their individual sources and carry the terms recorded in their
+  respective license indexes.
+
+The module docstrings identify each mathematical source and the generating
+model, run ID and Lean checker receipt. The root Apache-2.0 license covers
+repository code outside the separately licensed exports.
+
 ## Supporting code
 
 - Alex Meiburg and Leonardo A Lessa wrote the included physlib modules

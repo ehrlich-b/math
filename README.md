@@ -7,8 +7,8 @@ results, and a library of classical Jordan algebra.
 - [Original work](original/papers/) contains the Lean statements, bridges, and
   proofs for Papers A and B. [Musings](original/musings/) contains exploratory
   results from the notebook.
-- [Formalized mathematics](formalized/proofs/) is where daily exports of
-  proofs of published results will go. The
+- [Formalized mathematics](formalized/) contains checked Lean proofs of
+  published results, with source citations and checker receipts. The
   [Euclidean Jordan library](vendor/euclidean-jordan/) formalizes classical
   results and has its own license notice. [Attribution](ATTRIBUTION.md)
   credits the mathematicians and upstream code.
@@ -34,4 +34,7 @@ artifacts before the build. The default build checks both paper libraries and
 all notebook modules. The second command checks the full Jordan library, and
 the third checks its axiom dependencies.
 
-[Apache License 2.0](LICENSE) · [Notice](NOTICE)
+Build the public proof collection separately with `(cd formalized && lake build)`.
+Its [README](formalized/README.md) gives the checker pin and daily export command.
+
+[Repository license](LICENSE) · [Source-specific license notice](NOTICE)

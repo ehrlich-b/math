@@ -9,3 +9,10 @@ the model, attempt identifier, base commit, and kernel-check result.
 The Euclidean Jordan library and its bundled physlib modules are distributed
 under Apache-2.0. Their separate notice and upstream copyright credits are in
 vendor/euclidean-jordan/NOTICE.
+
+Public proof exports are distributed under the terms in their source-family
+directories under formalized/. The repository's Apache-2.0 license excludes
+those exports. ProofWiki adaptations use CC BY-SA 4.0. The Stacks Project
+formalizations carry GFDL 1.2. arXiv and 1000+ Theorems formalizations use
+the terms identified for each source. See ATTRIBUTION.md and the corresponding
+LICENSE files.
