@@ -1,0 +1,33 @@
+version: v0.4
+project:
+  name: Exact Window Counting for Residue-Affine Tables
+  description: >
+    A weighted interval algorithm counts exact-time and first-visit hits for
+    fixed residue-affine tables. A state bound in terms of the largest
+    numerator at a digit exposure specializes to polynomial bounds for
+    reciprocal slopes and for powers of one integer base.
+  authors: [Bryan Ehrlich]
+  responsible_maintainers: [Bryan Ehrlich]
+  license: Apache-2.0
+classification:
+  arxiv: [math.DS, cs.CC, math.NT]
+  msc2020: [37E05, 68Q25, 11B37]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Codex implemented the Lean development from private research notes.
+review:
+  status: unchecked
+sources:
+  - title: A mixed-base window-counting theorem
+    type: other
+    relationship: other
+    note: >
+      A private Round 10b research note gives the numerator and period
+      construction, inherited cuts, and the reciprocal-slope specialization.
+  - title: Polynomial counting when the slopes are powers of one base
+    type: other
+    relationship: other
+    note: >
+      Private Round 9b and 9c research notes establish the one-base statement
+      and its half-open cut and first-visit conventions.

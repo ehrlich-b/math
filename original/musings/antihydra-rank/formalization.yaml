@@ -1,0 +1,44 @@
+version: v0.4
+project:
+  name: Rank of the finite Antihydra survival matrix
+  description: >-
+    For even k at least two, the communication matrix for k low bits and
+    2k+1 high bits of Antihydra survival has rank at least the central
+    binomial coefficient divided by k, over both GF(2) and the rationals.
+    The rank bounds the number of residual functions for both block orders.
+  authors: [Bryan Ehrlich]
+  responsible_maintainers: [Bryan Ehrlich]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, cs.CC]
+  msc2020: [11B83, 68Q17]
+sources:
+  - title: Finite Antihydra survival and its binary rank bound
+    type: other
+    relationship: other
+    note: Private research arguments for the low-bit cut, the exact suffix period, and the binary rank upgrade.
+  - title: Antihydra autoresearch, 2-adic analysis
+    type: other
+    relationship: background
+    authors: [mfornet]
+    url: https://github.com/mfornet/antihydra-autoresearch/blob/main/notes/2adic.md
+    note: Lemma 0.4 gives the parity-prefix bijection.
+  - title: The Antihydra recurrence
+    type: other
+    relationship: background
+    authors: [Shawn Ligocki]
+    url: https://www.sligocki.com/2024/07/06/bb-6-2-is-hard.html
+    note: Gives the arithmetic recurrence for the Antihydra machine.
+  - title: A fast algorithm for determining the complexity of a binary sequence with period 2^n
+    type: paper
+    relationship: background
+    authors: [Richard A. Games, Agnes H. Chan]
+    note: The connection between the half-period test and the linear complexity of binary sequences.
+automation:
+  methods:
+    - method: agent
+      tool_setup: Codex with Lean and Mathlib
+      note: The agent drafted the formalization from the supplied research arguments.
+review:
+  status: unchecked
+  notes: Publication priority and independent review of the entry are pending.

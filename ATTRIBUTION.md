@@ -31,5 +31,17 @@ sources. The module docstrings give local theorem or section references.
 - The bbchallenge community publishes the recurrence studied in the notebook's
   threshold-trap result. Its machine was discovered by mxdys in 2024.
   [Beaver Math Olympiad, Problem 5](https://wiki.bbchallenge.org/wiki/Beaver_Math_Olympiad#5._1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE_(bbch))
+- The [Antihydra rank](original/musings/antihydra-rank/README.md) result uses
+  the parity-prefix bijection from mfornet's
+  [2-adic notes](https://github.com/mfornet/antihydra-autoresearch/blob/main/notes/2adic.md)
+  (Lemma 0.4), the recurrence from Shawn Ligocki's
+  [Antihydra analysis](https://www.sligocki.com/2024/07/06/bb-6-2-is-hard.html),
+  and the period-2ⁿ linear-complexity lemma of Richard A. Games and Agnes H.
+  Chan, *A fast algorithm for determining the complexity of a binary sequence
+  with period 2ⁿ* (1983). [DOI](https://doi.org/10.1109/TIT.1983.1056619)
+- The [window-counting](original/musings/unified-window-count/README.md) README
+  lists related work on Collatz-type progressions, FRACTRAN and piecewise-affine
+  reachability: Kontorovich and Sinai, Stérin, Endrullis, Grabmayer and
+  Hendriks, and Bazille et al.
 - See the [manuscript citations](original/papers/README.md) for Bryan Ehrlich's
   Papers A and B.

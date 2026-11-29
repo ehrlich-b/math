@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AntihydraRank.all_claims",
+    "AntihydraRank.translates_independent",
+    "AntihydraRank.rank_zmod_two",
+    "AntihydraRank.rank_rat",
+    "AntihydraRank.rank_le_residual_counts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

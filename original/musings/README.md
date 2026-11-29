@@ -13,3 +13,11 @@ Exploratory; not peer reviewed. These are Bryan Ehrlich's notebook results.
   finite-state model with finite observer memory. The
   [examples](ObserverCapacityInitialExamples.lean) check the role of initial
   correlation between memory and state.
+- [Antihydra survival rank](antihydra-rank/README.md) bounds the binary and
+  rational rank of the finite Antihydra survival matrix below by the central
+  binomial coefficient divided by `k`, for both block orders. It is a
+  standalone Lake project with its own build instructions.
+- [Window counting](unified-window-count/README.md) counts exact-time and
+  first-visit hits for fixed residue-affine tables, with polynomial state
+  bounds for reciprocal slopes and for powers of one base. It is a standalone
+  Lake project with its own build instructions.
