@@ -197,6 +197,29 @@ def write_atomic(dest, content):
             path.unlink(missing_ok=True)
 
 
+def fidelity_exclusions(output):
+    exclude_file = output / "EXCLUDED-FIDELITY.txt"
+    try:
+        lines = exclude_file.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        return set()
+
+    families = "|".join(FAMILIES.values())
+    modules = set()
+    for number, line in enumerate(lines, 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if not re.fullmatch(rf"(?:{families})/P_[A-Za-z0-9_]+\.lean", line):
+            raise ValueError(f"{exclude_file}:{number}: invalid module path: {line}")
+        module = Path(line)
+        dest = output / module
+        if dest.exists() or dest.is_symlink():
+            raise ValueError(f"fidelity-rejected module already exists: {dest}")
+        modules.add(module)
+    return modules
+
+
 def export(store, checker_repo, output, since, limit, verify=False):
     # Serialize publication so two runs cannot race on the shared license indexes.
     if not verify:
@@ -210,6 +233,7 @@ def export(store, checker_repo, output, since, limit, verify=False):
 
 
 def select_batch(store, checker_repo, output, since, limit, verify):
+    fidelity_rejected = fidelity_exclusions(output)
     counts = Counter()
     tracks = Counter()
     excluded = Counter()
@@ -241,6 +265,8 @@ def select_batch(store, checker_repo, output, since, limit, verify):
         data = record.data
         tracks[data.get("track") or "(unset)"] += 1
         reason = exclusion(record) if data else "invalid-record"
+        if reason is None and record.module in fidelity_rejected:
+            reason = "fidelity-rejected"
         if reason is None:
             try:
                 stored_at = timestamp(data["stored_at"])

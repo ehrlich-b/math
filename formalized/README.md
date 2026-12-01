@@ -45,7 +45,8 @@ python3 -B -m unittest discover -p 'test_*.py'
 Use the latest exported `stored_at` as the cursor. The lower bound is inclusive
 so that a batch boundary can split records with the same timestamp. The
 exporter skips existing modules and adds at most 500 per run, ordered by
-timestamp then record path. Use the same arguments with `--verify` to compare
-the selected initial batch against existing modules and pins. The report
+timestamp then record path. The exporter never exports a module listed in
+`EXCLUDED-FIDELITY.txt`. To compare the surviving initial batch against existing
+modules and pins, use `--verify --limit 460` without a cursor. The report
 lists each excluded receipt and its primary reason. Build and audit the
 updated collection before publishing it.

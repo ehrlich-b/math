@@ -135,6 +135,44 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(report["records"], len(excluded) + 1)
         self.assertEqual(report["licenses_exported"], {"CC-BY-SA-4.0": 1})
 
+    def test_withdrawn_modules_are_never_exported(self):
+        withdrawn = self.record("withdrawn")
+        eligible = self.record("eligible")
+        excluded_module = Path("proofwiki/P_withdrawn_attempt.lean")
+        allowed_module = "proofwiki/P_eligible_attempt.lean"
+        exclude_file = "EXCLUDED-FIDELITY.txt"
+        exclusions = f"# Withdrawn modules\n\n{excluded_module.as_posix()}\n"
+        (self.output / exclude_file).write_text(exclusions)
+
+        report = export(self.store, self.checker, self.output, None, 500)
+        self.assertEqual(report["exclusions"], {"fidelity-rejected": 1})
+        self.assertEqual(report["excluded_records"], [[withdrawn, "fidelity-rejected"]])
+        self.assertEqual([row["module"] for row in report["selected"]], [allowed_module])
+        self.assertFalse((self.output / excluded_module).exists())
+        self.assertTrue((self.output / allowed_module).is_file())
+        self.assertEqual(export(self.store, self.checker, self.output, None, 500, verify=True), report)
+        since_report = export(self.store, self.checker, self.output, EPOCH, 500)
+        self.assertEqual(dict(since_report["excluded_records"]), {
+            withdrawn: "fidelity-rejected", eligible: "before-since",
+        })
+
+        blocked = self.root / "blocked"
+        existing = blocked / excluded_module
+        existing.parent.mkdir(parents=True)
+        existing.write_bytes(PROOF)
+        (blocked / exclude_file).write_text(exclusions)
+        with self.assertRaisesRegex(ValueError, "fidelity-rejected module already exists"):
+            export(self.store, self.checker, blocked, None, 500)
+        self.assertEqual({p for p in blocked.rglob("*") if p.is_file()}, {existing, blocked / exclude_file})
+        self.assertEqual(existing.read_bytes(), PROOF)
+
+        invalid = self.root / "invalid"
+        invalid.mkdir()
+        (invalid / exclude_file).write_text("unknown/P_withdrawn_attempt.lean\n")
+        with self.assertRaisesRegex(ValueError, "invalid module path"):
+            export(self.store, self.checker, invalid, None, 500)
+        self.assertEqual(list(invalid.iterdir()), [invalid / exclude_file])
+
     def test_per_source_terms_and_verification(self):
         self.record("arxiv", ARXIV)
         self.record("thousand-plus", THOUSAND)
